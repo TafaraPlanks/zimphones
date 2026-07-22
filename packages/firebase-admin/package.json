@@ -1,0 +1,28 @@
+{
+  "name": "@zimphones/firebase-admin",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --emitDeclarationOnly",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@zimphones/schemas": "workspace:*",
+    "@zimphones/types": "workspace:*",
+    "@zimphones/utils": "workspace:*",
+    "firebase-admin": "14.2.0",
+    "server-only": "0.0.1"
+  },
+  "devDependencies": {
+    "@zimphones/eslint-config": "workspace:*",
+    "@zimphones/typescript-config": "workspace:*",
+    "@types/node": "26.1.1",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3"
+  }
+}

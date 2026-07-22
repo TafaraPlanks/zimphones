@@ -1,0 +1,16 @@
+node_modules
+.pnpm-store
+.next
+out
+dist
+coverage
+playwright-report
+test-results
+.firebase
+*.log
+.env
+.env.*
+!.env.example
+!.firebaserc.example
+!.env.test.example
+.DS_Store

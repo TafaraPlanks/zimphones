@@ -1,0 +1,30 @@
+runConfig:
+  cpu: 1
+  memoryMiB: 512
+  minInstances: 0
+  maxInstances: 10
+  concurrency: 80
+
+env:
+  - variable: APP_ENV
+    value: production
+  - variable: APP_CHECK_ENFORCEMENT
+    value: "true"
+  - variable: SESSION_COOKIE_NAME
+    value: zimphones_admin_session
+  - variable: SESSION_DURATION_DAYS
+    value: "5"
+  - variable: ORDER_RATE_LIMIT_MAX
+    value: "5"
+  - variable: ORDER_RATE_LIMIT_WINDOW_MINUTES
+    value: "15"
+  - variable: FIREBASE_ADMIN_PRIVATE_KEY
+    secret: FIREBASE_ADMIN_PRIVATE_KEY
+  - variable: FIREBASE_ADMIN_CLIENT_EMAIL
+    secret: FIREBASE_ADMIN_CLIENT_EMAIL
+  - variable: SESSION_COOKIE_SECRET
+    secret: SESSION_COOKIE_SECRET
+  - variable: IP_HASH_SECRET
+    secret: IP_HASH_SECRET
+  - variable: REVALIDATION_SECRET
+    secret: REVALIDATION_SECRET

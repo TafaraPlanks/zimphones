@@ -1,0 +1,26 @@
+{
+  "name": "@zimphones/utils",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json --emitDeclarationOnly",
+    "lint": "eslint src",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@zimphones/types": "workspace:*"
+  },
+  "devDependencies": {
+    "@zimphones/eslint-config": "workspace:*",
+    "@zimphones/typescript-config": "workspace:*",
+    "@types/node": "26.1.1",
+    "eslint": "9.39.5",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
+  }
+}

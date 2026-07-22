@@ -1,0 +1,38 @@
+{
+  "name": "zimphones",
+  "version": "1.0.0",
+  "private": true,
+  "packageManager": "pnpm@11.15.1",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:storefront": "pnpm --filter @zimphones/storefront dev",
+    "dev:admin": "pnpm --filter @zimphones/admin dev",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:e2e": "playwright test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "emulators": "firebase emulators:start",
+    "seed": "tsx scripts/seed-database.ts",
+    "create-admin": "tsx scripts/create-admin.ts",
+    "clear:development": "tsx scripts/clear-development-data.ts"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.61.1",
+    "@types/node": "26.1.1",
+    "dotenv": "17.4.2",
+    "firebase-tools": "15.24.0",
+    "prettier": "3.9.6",
+    "prettier-plugin-tailwindcss": "0.8.1",
+    "tsx": "4.23.1",
+    "turbo": "2.10.5",
+    "typescript": "6.0.3",
+    "vitest": "4.1.10"
+  }
+}

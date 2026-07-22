@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "your-development-project-id",
+    "production": "your-production-project-id"
+  }
+}

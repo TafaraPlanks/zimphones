@@ -1,0 +1,41 @@
+{
+  "name": "@zimphones/admin",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev --port 3001",
+    "build": "next build --webpack",
+    "start": "next start --port 3001",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "5.4.0",
+    "@zimphones/firebase-admin": "workspace:*",
+    "@zimphones/firebase-client": "workspace:*",
+    "@zimphones/schemas": "workspace:*",
+    "@zimphones/types": "workspace:*",
+    "@zimphones/ui": "workspace:*",
+    "@zimphones/utils": "workspace:*",
+    "firebase": "12.16.0",
+    "lucide-react": "1.25.0",
+    "next": "16.2.10",
+    "react": "19.2.7",
+    "react-dom": "19.2.7",
+    "react-hook-form": "7.82.0",
+    "sharp": "0.35.3",
+    "sonner": "2.0.7",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@zimphones/eslint-config": "workspace:*",
+    "@zimphones/typescript-config": "workspace:*",
+    "eslint": "9.39.5",
+    "tailwindcss": "4.3.3",
+    "typescript": "6.0.3"
+  }
+}

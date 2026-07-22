@@ -1,0 +1,46 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && request.auth.token.admin == true;
+    }
+
+    function modelIsPublished(modelId) {
+      return get(/databases/$(database)/documents/phoneModels/$(modelId)).data.published == true
+        && get(/databases/$(database)/documents/phoneModels/$(modelId)).data.archived != true;
+    }
+
+    match /phoneModels/{modelId} {
+      allow get, list: if resource.data.published == true && resource.data.archived != true;
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /offers/{offerId} {
+      allow get, list: if resource.data.active == true && modelIsPublished(resource.data.phoneModelId);
+      allow create, update, delete: if isAdmin();
+    }
+
+    match /settings/business {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+
+    match /orders/{orderId} {
+      allow read, create, update, delete: if isAdmin();
+    }
+
+    match /auditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
+
+    match /serverRateLimits/{document=**} {
+      allow read, write: if false;
+    }
+
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
